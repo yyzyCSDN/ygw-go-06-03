@@ -16,6 +16,10 @@ func EncodeManifest(manifest Manifest) ([]byte, error) {
 
 func DecodeManifest(data []byte) (Manifest, error) {
 	decoder := json.NewDecoder(bytes.NewReader(data))
+	// Reject any field the current manifest schema does not know about so
+	// that an incompatible (e.g. schema_version-bearing) or misspelled
+	// manifest can never slip through as a valid one.
+	decoder.DisallowUnknownFields()
 	var manifest Manifest
 	if err := decoder.Decode(&manifest); err != nil {
 		return Manifest{}, fmt.Errorf("decode tile manifest: %w", err)
