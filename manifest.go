@@ -3,7 +3,6 @@ package tileasm
 import (
 	"crypto/sha256"
 	"encoding/hex"
-	"strings"
 )
 
 type Manifest struct {
@@ -22,7 +21,7 @@ func NewResult(image Image, layout Layout) Result {
 	for index, tile := range layout.Tiles {
 		ids[index] = tile.ID
 	}
-	hash := sha256.Sum256([]byte(strings.Join(ids, "\x00")))
+	hash := sha256.Sum256(image.Pixels)
 	return Result{
 		Image:    image.Clone(),
 		Manifest: Manifest{Size: image.Size, TileIDs: ids, Checksum: hex.EncodeToString(hash[:])},
