@@ -17,6 +17,7 @@ func NewResultCache() *ResultCache {
 }
 
 func CacheKey(request Request) string {
+	request = request.Clone()
 	sort.Strings(request.TileIDs)
 	return strconv.Itoa(request.Canvas.Width) + "x" + strconv.Itoa(request.Canvas.Height) + ":" + strings.Join(request.TileIDs, ",")
 }
