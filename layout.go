@@ -34,7 +34,7 @@ func Plan(canvas Size, tiles []Tile) (Layout, error) {
 	for _, tile := range ordered {
 		for y := 0; y < tile.Bounds.Height; y++ {
 			for x := 0; x < tile.Bounds.Width; x++ {
-				index := (tile.Bounds.Y+y)*canvas.Height + tile.Bounds.X + x
+				index := (tile.Bounds.Y+y)*canvas.Width + tile.Bounds.X + x
 				if occupied[index] {
 					return Layout{}, fmt.Errorf("%w near tile %q", ErrTileOverlap, tile.ID)
 				}

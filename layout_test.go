@@ -21,3 +21,15 @@ func TestPlanDetectsGapAndOverlap(t *testing.T) {
 		t.Fatalf("expected overlap, got %v", err)
 	}
 }
+
+func TestPlanUsesCanvasWidthAsRowStride(t *testing.T) {
+	top := Tile{ID: "top", Bounds: Rect{Width: 3, Height: 1}, Pixels: []byte{1, 2, 3}}
+	bottom := Tile{ID: "bottom", Bounds: Rect{Y: 1, Width: 3, Height: 1}, Pixels: []byte{4, 5, 6}}
+	layout, err := Plan(Size{Width: 3, Height: 2}, []Tile{bottom, top})
+	if err != nil {
+		t.Fatalf("valid rectangular layout rejected: %v", err)
+	}
+	if len(layout.Tiles) != 2 || layout.Tiles[0].ID != "top" || layout.Tiles[1].ID != "bottom" {
+		t.Fatalf("unexpected tile order: %+v", layout.Tiles)
+	}
+}
