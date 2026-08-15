@@ -16,6 +16,7 @@ func EncodeManifest(manifest Manifest) ([]byte, error) {
 
 func DecodeManifest(data []byte) (Manifest, error) {
 	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
 	var manifest Manifest
 	if err := decoder.Decode(&manifest); err != nil {
 		return Manifest{}, fmt.Errorf("decode tile manifest: %w", err)
