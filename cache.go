@@ -17,8 +17,12 @@ func NewResultCache() *ResultCache {
 }
 
 func CacheKey(request Request) string {
-	sort.Strings(request.TileIDs)
-	return strconv.Itoa(request.Canvas.Width) + "x" + strconv.Itoa(request.Canvas.Height) + ":" + strings.Join(request.TileIDs, ",")
+	// Sort a copy so the caller's request.TileIDs — which records the order in
+	// which the user selected tiles — is left untouched. The backing array of
+	// the slice is shared with the caller, so an in-place sort would mutate it.
+	ids := append([]string(nil), request.TileIDs...)
+	sort.Strings(ids)
+	return strconv.Itoa(request.Canvas.Width) + "x" + strconv.Itoa(request.Canvas.Height) + ":" + strings.Join(ids, ",")
 }
 
 func (c *ResultCache) Get(key string) (Result, bool) {
