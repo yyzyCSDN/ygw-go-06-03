@@ -23,12 +23,11 @@ func (s *Service) Assemble(ctx context.Context, request Request) (Result, error)
 	if result, ok := s.cache.Get(key); ok {
 		return result, nil
 	}
-	result := Result{}
-	defer func() {
-		s.cache.Put(key, result)
-	}()
 	result, err := s.assembler.Assemble(ctx, request)
 	if err != nil {
+		// Failed or incomplete assemblies must never enter the success
+		// cache, otherwise a retry of the same request is treated as a hit
+		// and returns an empty result instead of re-running the assembler.
 		return Result{}, err
 	}
 	s.cache.Put(key, result)
