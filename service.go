@@ -23,10 +23,6 @@ func (s *Service) Assemble(ctx context.Context, request Request) (Result, error)
 	if result, ok := s.cache.Get(key); ok {
 		return result, nil
 	}
-	result := Result{}
-	defer func() {
-		s.cache.Put(key, result)
-	}()
 	result, err := s.assembler.Assemble(ctx, request)
 	if err != nil {
 		return Result{}, err
